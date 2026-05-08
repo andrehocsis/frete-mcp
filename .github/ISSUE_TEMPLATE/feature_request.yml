@@ -1,0 +1,61 @@
+name: ✨ Feature request
+description: Sugerir uma nova tool, melhoria ou ideia
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Boa! Antes de mergulhar, dá uma olhada no [Roadmap no README](https://github.com/andrehocsis/frete-mcp#-roadmap) — pode já estar lá.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: Tipo
+      options:
+        - Nova tool
+        - Melhoria em tool existente
+        - Melhoria de DX (mensagens, README, etc.)
+        - Suporte a novo cliente (não Claude/Cursor)
+        - Outro
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qual problema isso resolve?
+      description: Descreva o cenário onde você ou outros precisariam disso.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: |
+        Como funcionaria? Se for nova tool, sugira: nome (snake_case pt-BR), descrição, params, exemplo de prompt.
+      placeholder: |
+        Tool: frete_xyz
+        Descrição: ...
+        Params: { ... }
+
+        Exemplo:
+        Você: "..."
+        Claude → frete_xyz(...)
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternativas consideradas (opcional)
+      description: Outros approaches que você pensou e descartou — por quê?
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribuição
+      options:
+        - label: Eu posso enviar um PR pra implementar (após alinhamento)
+          required: false

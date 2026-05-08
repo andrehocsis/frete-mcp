@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Dúvidas e discussões
+    url: https://github.com/andrehocsis/frete-mcp/discussions
+    about: Pra perguntas gerais ou ideias antes de virar issue.
+  - name: 🌐 Developer Portal
+    url: https://dev.frete.center
+    about: Documentação completa, sandbox interativo, API reference.
+  - name: 🔒 Segurança (privado)
+    url: https://github.com/andrehocsis/frete-mcp/security/policy
+    about: Vulnerabilidades NÃO devem ser issues públicas — veja SECURITY.md.

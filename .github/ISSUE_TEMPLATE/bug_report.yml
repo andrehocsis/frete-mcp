@@ -1,0 +1,90 @@
+name: 🐛 Bug report
+description: Algo não está funcionando como deveria
+title: "[bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Obrigado por reportar! Quanto mais detalhe, mais rápido a gente conserta.
+
+  - type: input
+    id: version
+    attributes:
+      label: Versão do MCP server
+      description: "Rode: `npm view @andrehocsis/frete-mcp version` ou veja seu config."
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: client
+    attributes:
+      label: Cliente MCP
+      multiple: true
+      options:
+        - Claude Code (CLI)
+        - Claude Desktop
+        - Cursor
+        - Outro (especifique abaixo)
+    validations:
+      required: true
+
+  - type: input
+    id: node
+    attributes:
+      label: Versão do Node.js
+      description: "`node -v`"
+      placeholder: "v20.11.1"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Sistema operacional
+      placeholder: "macOS 14.4 / Windows 11 / Ubuntu 22.04"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: O que aconteceu?
+      description: Descrição clara do bug. Cole stack traces, mensagens de erro, screenshots.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Passos pra reproduzir
+      placeholder: |
+        1. Configurei o MCP com '...'
+        2. No Claude pedi '...'
+        3. Esperava X, mas recebi Y
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportamento esperado
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Contexto adicional (opcional)
+      description: Logs, env vars (sem valores sensíveis), prompts que falharam.
+
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: Procurei se já existe issue similar
+          required: true
+        - label: Não inclui tokens, senhas ou dados sensíveis nesta issue
+          required: true

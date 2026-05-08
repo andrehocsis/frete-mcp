@@ -1,0 +1,58 @@
+name: Release
+
+# Dispara quando uma tag começando com "v" é criada (ex: v0.1.0)
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    name: Build, test e publish no npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write    # pra criar release no GitHub
+      id-token: write    # pra OIDC provenance
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js (com registry)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'npm'
+
+      - name: Verifica que tag bate com package.json
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          TAG_VERSION="${GITHUB_REF#refs/tags/v}"
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "::error::package.json versão ($PKG_VERSION) não bate com tag ($TAG_VERSION)"
+            exit 1
+          fi
+          echo "✓ versão $PKG_VERSION confirmada"
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Publica no npm com provenance
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Cria release no GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            Veja o [CHANGELOG.md](./CHANGELOG.md) pro detalhe completo.
+
+            ## Instalação
+
+            ```bash
+            npx -y @andrehocsis/frete-mcp@latest
+            ```
+
+            Configuração e exemplos: [README](./README.md).

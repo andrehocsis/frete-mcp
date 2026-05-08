@@ -1,0 +1,27 @@
+# Source — só publicamos /dist (referenciado em package.json#files)
+src/
+tsconfig.json
+.github/
+.editorconfig
+.eslintrc*
+.prettierrc*
+*.test.ts
+*.spec.ts
+
+# Dev artifacts
+node_modules/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Repo metadata
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+CHANGELOG.md
+.gitignore
